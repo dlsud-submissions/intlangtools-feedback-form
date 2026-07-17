@@ -1,3 +1,6 @@
 <?php
 
-// Feedback routes will be added in later batches.
+require_once __DIR__ . "/../controllers/FeedbackController.php";
+
+$controller = new FeedbackController($conn);
+$controller->store();
