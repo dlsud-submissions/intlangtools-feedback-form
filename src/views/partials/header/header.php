@@ -1,70 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
+<header class="hero">
 
-<head>
+    <div class="hero-content">
 
-    <meta charset="UTF-8">
+        <span class="hero-badge">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+            PHP • MySQL • MVC
 
-    <title>Feedback Form System</title>
+        </span>
 
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com">
+        <h1>
 
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin>
+            Feedback Form System
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+        </h1>
 
-    <link
-        rel="stylesheet"
-        href="src/views/partials/header/header.module.css">
+        <p>
 
-</head>
+            Share your thoughts, suggestions, and experiences.
+            Every piece of feedback helps us build a better application.
 
-<body>
+        </p>
 
-<div class="app">
+    </div>
 
-    <header class="hero">
+</header>
 
-        <div class="hero-content">
+<?php if (isset($_SESSION["success"])) : ?>
 
-            <span class="hero-badge">
+    <div class="alert alert-success">
 
-                PHP • MySQL • MVC
+        <span class="alert-icon">
 
-            </span>
+            ✓
 
-            <h1>
+        </span>
 
-                Feedback Form System
+        <div>
 
-            </h1>
+            <strong>
 
-            <p>
+                Success
 
-                Help us improve by sharing your feedback, ideas, and suggestions.
-
-            </p>
-
-        </div>
-
-    </header>
-
-    <?php if (isset($_SESSION["success"])) : ?>
-
-        <div class="alert alert-success">
-
-            <span>✔</span>
+            </strong>
 
             <p>
 
@@ -74,15 +51,29 @@
 
         </div>
 
-        <?php unset($_SESSION["success"]); ?>
+    </div>
 
-    <?php endif; ?>
+    <?php unset($_SESSION["success"]); ?>
 
-    <?php if (isset($_SESSION["error"])) : ?>
+<?php endif; ?>
 
-        <div class="alert alert-error">
+<?php if (isset($_SESSION["error"])) : ?>
 
-            <span>✖</span>
+    <div class="alert alert-error">
+
+        <span class="alert-icon">
+
+            ✕
+
+        </span>
+
+        <div>
+
+            <strong>
+
+                Error
+
+            </strong>
 
             <p>
 
@@ -92,6 +83,8 @@
 
         </div>
 
-        <?php unset($_SESSION["error"]); ?>
+    </div>
 
-    <?php endif; ?>
+    <?php unset($_SESSION["error"]); ?>
+
+<?php endif; ?>

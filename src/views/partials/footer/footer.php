@@ -1,33 +1,41 @@
 <footer class="footer">
 
-<div class="footer-content">
+    <div class="footer-content">
 
-    <p class="footer-title">
+        <div class="footer-brand">
 
-        Feedback Form System
+            <h3>
 
-    </p>
+                Feedback Form System
 
-    <p class="footer-subtitle">
+            </h3>
 
-        Built with PHP, MySQL, and the MVC Architecture
+            <p>
 
-    </p>
+                Built with PHP, MySQL, and the MVC Architecture.
 
-    <div class="footer-divider"></div>
+            </p>
 
-    <p class="footer-copyright">
+        </div>
 
-        © <?= date("Y") ?> Feedback Form System. All rights reserved.
+        <div class="footer-divider"></div>
 
-    </p>
+        <div class="footer-meta">
 
-</div>
+            <p>
+
+                © <?= date("Y") ?> Feedback Form System. All rights reserved.
+
+            </p>
+
+            <p>
+
+                Crafted with ❤️ using modern web development practices.
+
+            </p>
+
+        </div>
+
+    </div>
 
 </footer>
-
-</div>
-
-</body>
-
-</html>

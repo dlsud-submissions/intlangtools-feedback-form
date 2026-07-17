@@ -4,69 +4,115 @@
 
 <section class="feedback-list">
 
-    <div class="section-header">
+    <div class="feedback-list__header">
 
-        <h2>Recent Feedback</h2>
+        <div>
 
-        <span>
+            <span class="feedback-list__badge">
+
+                Community Feedback
+
+            </span>
+
+            <h2>
+
+                Recent Feedback
+
+            </h2>
+
+            <p>
+
+                Browse the latest suggestions and experiences shared by our users.
+
+            </p>
+
+        </div>
+
+        <div class="feedback-list__count">
+
             <?= count($feedbackList) ?>
-            Feedback<?= count($feedbackList) !== 1 ? "s" : "" ?>
-        </span>
+
+        </div>
 
     </div>
 
     <?php if (empty($feedbackList)) : ?>
 
-        <div class="empty-state">
+        <div class="feedback-list__empty">
 
-            <h3>No Feedback Yet</h3>
+            <div class="feedback-list__empty-icon">
+
+                💬
+
+            </div>
+
+            <h3>
+
+                No Feedback Yet
+
+            </h3>
 
             <p>
-                Be the first person to leave feedback.
+
+                There aren't any feedback submissions yet.
+                Be the first to share your thoughts!
+
             </p>
 
         </div>
 
     <?php else : ?>
 
-        <?php foreach ($feedbackList as $feedback) : ?>
+        <div class="feedback-list__grid">
 
-            <article class="feedback-card">
+            <?php foreach ($feedbackList as $feedback) : ?>
 
-                <div class="card-header">
+                <article class="feedback-card">
 
-                    <div>
+                    <div class="feedback-card__header">
 
-                        <h3>
-                            <?= htmlspecialchars($feedback["name"]) ?>
-                        </h3>
+                        <div>
 
-                        <small>
-                            <?= date("F j, Y • g:i A", strtotime($feedback["created_at"])) ?>
-                        </small>
+                            <h3>
+
+                                <?= htmlspecialchars($feedback["name"]) ?>
+
+                            </h3>
+
+                            <span>
+
+                                <?= date("F j, Y \\a\\t g:i A", strtotime($feedback["created_at"])) ?>
+
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="?delete=<?= $feedback["id"] ?>"
+                            class="feedback-card__delete"
+                            onclick="return confirm('Delete this feedback?');">
+
+                            Delete
+
+                        </a>
 
                     </div>
 
-                    <a
-                        class="delete-btn"
-                        href="?delete=<?= $feedback["id"] ?>"
-                        onclick="return confirm('Delete this feedback?')">
+                    <div class="feedback-card__body">
 
-                        Delete
+                        <p>
 
-                    </a>
+                            <?= nl2br(htmlspecialchars($feedback["message"])) ?>
 
-                </div>
+                        </p>
 
-                <p class="feedback-message">
+                    </div>
 
-                    <?= nl2br(htmlspecialchars($feedback["message"])) ?>
+                </article>
 
-                </p>
+            <?php endforeach; ?>
 
-            </article>
-
-        <?php endforeach; ?>
+        </div>
 
     <?php endif; ?>
 

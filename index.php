@@ -61,7 +61,7 @@ require_once "src/routes/feedback.php";
 
     <?php require_once "src/views/partials/header/header.php"; ?>
 
-    <main>
+    <main class="main-content">
 
         <?php require_once "src/views/feedback-form/feedback-form.php"; ?>
 
