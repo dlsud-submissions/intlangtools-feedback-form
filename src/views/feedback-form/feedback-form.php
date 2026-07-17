@@ -2,53 +2,93 @@
     rel="stylesheet"
     href="src/views/feedback-form/feedback-form.module.css">
 
-<section class="feedback-form-container">
+<section class="feedback-form">
 
-    <h2>Share Your Feedback</h2>
+    <div class="feedback-form__header">
 
-    <p class="subtitle">
-        We'd love to hear your thoughts and suggestions.
-    </p>
+        <span class="feedback-form__badge">
 
-    <form method="POST">
+            New Feedback
 
-        <div class="form-group">
+        </span>
+
+        <h2>
+
+            We'd Love Your Feedback
+
+        </h2>
+
+        <p>
+
+            Whether it's a suggestion, compliment, or issue, your feedback helps us
+            improve the experience for everyone.
+
+        </p>
+
+    </div>
+
+    <form
+        method="POST"
+        class="feedback-form__form">
+
+        <div class="input-group">
 
             <label for="name">
-                Name
+
+                Full Name
+
             </label>
 
             <input
-                id="name"
                 type="text"
+                id="name"
                 name="name"
                 maxlength="100"
-                placeholder="Enter your name"
+                placeholder="John Doe"
+                autocomplete="off"
                 required>
 
         </div>
 
-        <div class="form-group">
+        <div class="input-group">
 
             <label for="message">
-                Feedback
+
+                Your Feedback
+
             </label>
 
             <textarea
                 id="message"
                 name="message"
                 maxlength="255"
-                rows="6"
-                placeholder="Write your feedback..."
+                rows="7"
+                placeholder="Tell us what you think..."
                 required></textarea>
+
+            <small>
+
+                Maximum of 255 characters.
+
+            </small>
 
         </div>
 
-        <button
-            type="submit"
-            name="submit">
-            Submit Feedback
-        </button>
+        <div class="feedback-form__actions">
+
+            <button
+                type="submit"
+                name="submit">
+
+                <span>
+
+                    Submit Feedback
+
+                </span>
+
+            </button>
+
+        </div>
 
     </form>
 

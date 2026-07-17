@@ -1,77 +1,217 @@
-.feedback-form-container {
-  max-width: 700px;
-  margin: 2rem auto;
+.feedback-form {
+  margin: 2rem 0 3rem;
   padding: 2rem;
-  background: #1b1b1b;
-  border: 1px solid #2c2c2c;
-  border-radius: 18px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: 24px;
+
+  backdrop-filter: blur(18px);
+
+  box-shadow: var(--shadow);
+
+  animation: fadeUp 0.8s ease;
 }
 
-.feedback-form-container h2 {
-  margin-top: 0;
-  color: #ffffff;
-}
-
-.subtitle {
-  color: #a8a8a8;
+.feedback-form__header {
   margin-bottom: 2rem;
 }
 
-.form-group {
-  margin-bottom: 1.5rem;
-}
+.feedback-form__badge {
+  display: inline-flex;
 
-label {
-  display: block;
-  color: #d9d9d9;
-  margin-bottom: 0.5rem;
+  align-items: center;
+
+  gap: 0.5rem;
+
+  padding: 0.45rem 1rem;
+
+  border-radius: 999px;
+
+  background: rgba(99, 102, 241, 0.15);
+
+  color: #c7d2fe;
+
+  font-size: 0.85rem;
+
   font-weight: 600;
+
+  margin-bottom: 1rem;
 }
 
-input,
-textarea {
+.feedback-form__header h2 {
+  font-size: 2rem;
+
+  margin-bottom: 0.75rem;
+
+  color: var(--text);
+}
+
+.feedback-form__header p {
+  color: var(--text-secondary);
+
+  line-height: 1.8;
+
+  max-width: 650px;
+}
+
+.feedback-form__form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1.75rem;
+}
+
+.input-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0.75rem;
+}
+
+.input-group label {
+  color: var(--text);
+
+  font-weight: 600;
+
+  letter-spacing: 0.02em;
+}
+
+.input-group input,
+.input-group textarea {
   width: 100%;
-  padding: 1rem;
-  border: 1px solid #333;
-  border-radius: 12px;
-  background: #262626;
-  color: #ffffff;
-  transition: 0.25s ease;
-  font-size: 1rem;
+
+  padding: 1rem 1.15rem;
+
+  border: 1px solid var(--border);
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.03);
+
+  color: var(--text);
+
+  font: inherit;
+
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+
+  resize: vertical;
 }
 
-input::placeholder,
-textarea::placeholder {
-  color: #7d7d7d;
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: #71717a;
 }
 
-input:focus,
-textarea:focus {
+.input-group input:hover,
+.input-group textarea:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
   outline: none;
-  border-color: #5d8dff;
-  box-shadow: 0 0 0 4px rgba(93, 141, 255, 0.15);
+
+  border-color: var(--primary);
+
+  background: rgba(255, 255, 255, 0.06);
+
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+
   transform: translateY(-2px);
 }
 
-button {
-  width: 100%;
-  padding: 1rem;
+.input-group textarea {
+  min-height: 180px;
+}
+
+.input-group small {
+  color: var(--text-secondary);
+
+  font-size: 0.85rem;
+}
+
+.feedback-form__actions {
+  display: flex;
+
+  justify-content: flex-end;
+}
+
+.feedback-form__actions button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 0.5rem;
+
+  min-width: 220px;
+
+  padding: 1rem 1.75rem;
+
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #4f7cff, #6d5dfc);
+
+  border-radius: 16px;
+
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+
   color: white;
-  font-size: 1rem;
-  font-weight: 600;
+
+  font: inherit;
+
+  font-weight: 700;
+
   cursor: pointer;
-  transition: 0.3s ease;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    filter var(--transition);
 }
 
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 25px rgba(79, 124, 255, 0.35);
+.feedback-form__actions button:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 18px 35px rgba(99, 102, 241, 0.35);
+
+  filter: brightness(1.05);
 }
 
-button:active {
-  transform: scale(0.98);
+.feedback-form__actions button:active {
+  transform: translateY(0);
+
+  box-shadow: none;
+}
+
+.feedback-form__actions button:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.35);
+
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .feedback-form {
+    padding: 1.5rem;
+  }
+
+  .feedback-form__header h2 {
+    font-size: 1.6rem;
+  }
+
+  .feedback-form__actions {
+    justify-content: stretch;
+  }
+
+  .feedback-form__actions button {
+    width: 100%;
+  }
 }
