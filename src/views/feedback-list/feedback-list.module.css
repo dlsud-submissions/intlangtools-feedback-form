@@ -1,0 +1,86 @@
+.feedback-list {
+  max-width: 700px;
+  margin: 2rem auto;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  color: #fff;
+}
+
+.section-header span {
+  color: #9f9f9f;
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  padding: 3rem;
+  text-align: center;
+  border-radius: 18px;
+  background: #1b1b1b;
+  border: 1px solid #2d2d2d;
+}
+
+.empty-state h3 {
+  color: white;
+}
+
+.empty-state p {
+  color: #9a9a9a;
+}
+
+.feedback-card {
+  background: #1b1b1b;
+  border: 1px solid #2b2b2b;
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: 0.3s ease;
+}
+
+.feedback-card:hover {
+  transform: translateY(-5px);
+  border-color: #4f7cff;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: white;
+}
+
+.card-header small {
+  color: #8f8f8f;
+}
+
+.feedback-message {
+  color: #d5d5d5;
+  line-height: 1.7;
+}
+
+.delete-btn {
+  text-decoration: none;
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  transition: 0.25s ease;
+}
+
+.delete-btn:hover {
+  background: #ff6b6b;
+  color: white;
+}
