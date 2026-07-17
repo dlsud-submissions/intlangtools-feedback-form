@@ -39,4 +39,9 @@ class FeedbackController
         header("Location: index.php");
         exit;
     }
+
+    public function index(): array
+    {
+        return $this->feedbackModel->getAll();
+    }
 }

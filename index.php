@@ -7,5 +7,7 @@ require_once "src/models/Feedback.php";
 require_once "src/controllers/FeedbackController.php";
 require_once "src/routes/feedback.php";
 
-echo "<h1>Feedback Form System</h1>";
-echo "<p>Project setup completed.</p>";
+require "src/views/header.php";
+require "src/views/feedback-form.php";
+require "src/views/feedback-list.php";
+require "src/views/footer.php";
