@@ -8,11 +8,9 @@
 
     <?php foreach ($feedbackList as $feedback) : ?>
 
-        <div>
+        <div class="feedback-card">
 
-            <strong><?= htmlspecialchars($feedback["name"]) ?></strong>
-
-            <br>
+            <h3><?= htmlspecialchars($feedback["name"]) ?></h3>
 
             <small>
                 <?= $feedback["created_at"] ?>
@@ -22,7 +20,12 @@
                 <?= nl2br(htmlspecialchars($feedback["message"])) ?>
             </p>
 
-            <hr>
+            <a
+                class="delete-btn"
+                href="?delete=<?= $feedback["id"] ?>"
+                onclick="return confirm('Delete this feedback?')">
+                Delete
+            </a>
 
         </div>
 

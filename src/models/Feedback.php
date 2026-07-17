@@ -42,4 +42,17 @@ class Feedback
 
         return $feedback;
     }
+
+    /**
+     * Delete feedback
+     */
+    public function delete(int $id): bool
+    {
+        $sql = "DELETE FROM feedback WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+
+        return $stmt->execute();
+    }
 }

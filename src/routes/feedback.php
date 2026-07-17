@@ -6,4 +6,6 @@ $controller = new FeedbackController($conn);
 
 $controller->store();
 
+$controller->destroy();
+
 $feedbackList = $controller->index();

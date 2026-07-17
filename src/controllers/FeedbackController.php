@@ -44,4 +44,22 @@ class FeedbackController
     {
         return $this->feedbackModel->getAll();
     }
+
+    public function destroy(): void
+    {
+        if (!isset($_GET["delete"])) {
+            return;
+        }
+
+        $id = (int) $_GET["delete"];
+
+        if ($this->feedbackModel->delete($id)) {
+            $_SESSION["success"] = "Feedback deleted successfully.";
+        } else {
+            $_SESSION["error"] = "Unable to delete feedback.";
+        }
+
+        header("Location: index.php");
+        exit;
+    }
 }
