@@ -12,45 +12,86 @@
     <title>Feedback Form System</title>
 
     <link
-        rel="stylesheet"
-        href="src/assets/css/style.css">
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <link
         rel="stylesheet"
-        href="src/views/partials/header.module.css">
+        href="src/views/partials/header/header.module.css">
 
 </head>
 
 <body>
 
-<header>
+<div class="app">
 
-    <h1>Website Feedback</h1>
+    <header class="hero">
 
-</header>
+        <div class="hero-content">
 
-<?php if (isset($_SESSION["success"])) : ?>
+            <span class="hero-badge">
 
-    <p class="success-message">
+                PHP • MySQL • MVC
 
-        <?= htmlspecialchars($_SESSION["success"]); ?>
+            </span>
 
-    </p>
+            <h1>
 
-    <?php unset($_SESSION["success"]); ?>
+                Feedback Form System
 
-<?php endif; ?>
+            </h1>
 
-<?php if (isset($_SESSION["error"])) : ?>
+            <p>
 
-    <p class="error-message">
+                Help us improve by sharing your feedback, ideas, and suggestions.
 
-        <?= htmlspecialchars($_SESSION["error"]); ?>
+            </p>
 
-    </p>
+        </div>
 
-    <?php unset($_SESSION["error"]); ?>
+    </header>
 
-<?php endif; ?>
+    <?php if (isset($_SESSION["success"])) : ?>
 
-<hr>
+        <div class="alert alert-success">
+
+            <span>✔</span>
+
+            <p>
+
+                <?= htmlspecialchars($_SESSION["success"]); ?>
+
+            </p>
+
+        </div>
+
+        <?php unset($_SESSION["success"]); ?>
+
+    <?php endif; ?>
+
+    <?php if (isset($_SESSION["error"])) : ?>
+
+        <div class="alert alert-error">
+
+            <span>✖</span>
+
+            <p>
+
+                <?= htmlspecialchars($_SESSION["error"]); ?>
+
+            </p>
+
+        </div>
+
+        <?php unset($_SESSION["error"]); ?>
+
+    <?php endif; ?>
